@@ -134,6 +134,16 @@ struct ConceptRegistry {
         makeView: { AnyView(Concept012c()) }
     ),
     Concept(
+        title: "Concept 012d",
+        type: .SPACE,
+        date: Date("12/1/2026"),
+        isFeatured: true,
+        subtitle: "Shared Visions Community",
+        description: "A documentary-centered immersive community discovery experience featuring 50 spatial community bubbles, gaze-revealed interests, expanded member profiles, and spatial role filtering.",
+        success: true,
+        makeView: { AnyView(Concept012d()) }
+    ),
+    Concept(
         title: "Concept 013",
         type: .SPACE,
         date: Date("9/24/2026"),
