@@ -8,7 +8,7 @@
 //
 //  Type: Space
 //
-//  Featured: true
+//  Featured: false
 //
 //  Created by Kiro on 11/5/26.
 
