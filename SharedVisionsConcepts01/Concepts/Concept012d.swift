@@ -23,7 +23,7 @@ struct Concept012d: View {
     @Environment(\.dismissWindow) private var dismissWindow
     @Environment(\.openWindow) private var openWindow
     @State private var role: Role?
-    @State private var selected: Int?
+    @State private var selected: String?
     @State private var returningToDirectory = false
     @State private var filtersVisible = true
     @State private var tuningVisible = false
@@ -38,7 +38,7 @@ struct Concept012d: View {
         } update: { _, attachments in
             refresh(attachments)
         } attachments: {
-            ForEach(mockPeople) { person in
+            ForEach(communityMembers) { person in
                 Attachment(id: person.id) {
                     PersonAttachment(person: person, portrait: portraits.portrait(for: person),
                                      isSelected: selected == person.id, matchesFilter: matches(person)) {
@@ -66,13 +66,13 @@ struct Concept012d: View {
                 }
             }
             Attachment(id: "profile") {
-                if let person = mockPeople.first(where: { $0.id == selected }) {
+                if let person = communityMembers.first(where: { $0.id == selected }) {
                     PersonSelectionOverlay(person: person) { selected = nil }
                         .id(person.id)
                 }
             }
         }
-        .task { await portraits.loadIfNeeded(for: mockPeople) }
+        .task { await portraits.loadIfNeeded(for: communityMembers) }
         .onAppear {
             returningToDirectory = false
             dismissWindow(id: "MainWindow")
@@ -97,7 +97,7 @@ struct Concept012d: View {
         Task { await dismissImmersiveSpace() }
     }
 
-    private func matches(_ person: Person) -> Bool { role == nil || role == person.role }
+    private func matches(_ person: Person) -> Bool { person.matches(role) }
 
     private func refresh(_ attachments: RealityViewAttachments) {
         scene.refresh(attachments, tuning: tuning, role: role, selected: selected, reduceMotion: reduceMotion)
@@ -131,23 +131,23 @@ fileprivate final class CommunityScene {
         var elapsed: Float = 0
         let phase: Float
 
-        init(mesh: MeshResource, material: PhysicallyBasedMaterial, id: Int) {
+        init(mesh: MeshResource, material: PhysicallyBasedMaterial, index: Int) {
             shell = ModelEntity(mesh: mesh, materials: [material])
-            phase = Float(id) * 2.39996
+            phase = Float(index) * 2.39996
             root.addChild(shell)
         }
     }
 
     private let root = Entity()
-    private var orbs: [Int: Orb] = [:]
+    private var orbs: [String: Orb] = [:]
     private var documentary: ModelEntity?
     private var subscription: EventSubscription?
     private var time: Float = 0
     private var reduceMotion = false
     private var lastTuning: CommunityTuning?
     private var lastRole: Role?
-    private var targets: [Int: SIMD3<Float>] = [:]
-    private var selectedID: Int?
+    private var targets: [String: SIMD3<Float>] = [:]
+    private var selectedID: String?
     private var profileDestination: SIMD3<Float>?
 
     func install(in content: inout RealityViewContent) {
@@ -155,8 +155,8 @@ fileprivate final class CommunityScene {
         content.add(root)
         let mesh = MeshResource.generateSphere(radius: 1)
         let material = glass(0.18)
-        for person in mockPeople {
-            let orb = Orb(mesh: mesh, material: material, id: person.id)
+        for (index, person) in communityMembers.enumerated() {
+            let orb = Orb(mesh: mesh, material: material, index: index)
             root.addChild(orb.root)
             orbs[person.id] = orb
         }
@@ -189,7 +189,7 @@ fileprivate final class CommunityScene {
     }
 
     func refresh(_ attachments: RealityViewAttachments, tuning: CommunityTuning, role: Role?,
-                 selected: Int?, reduceMotion: Bool) {
+                 selected: String?, reduceMotion: Bool) {
         guard let documentary else { return }
         let layout = tuning.layout
         let geometryChanged = lastTuning?.bubbleScale != tuning.bubbleScale ||
@@ -197,19 +197,19 @@ fileprivate final class CommunityScene {
             lastTuning?.documentaryRatio != tuning.documentaryRatio
         let relayout = geometryChanged || lastRole != role
         if relayout {
-            let matching = role.map { value in Set(mockPeople.filter { $0.role == value }.map(\.id)) }
-            targets = layout.positions(ids: mockPeople.map(\.id), matching: matching,
-                                       portraitIDs: Set(mockPeople.filter { $0.headshot != nil }.map(\.id)),
-                                       featuredID: mockPeople.first(where: \.suppliedSample)?.id)
+            let matching = role.map { value in Set(communityMembers.filter { $0.matches(value) }.map(\.id)) }
+            targets = layout.positions(ids: communityMembers.map(\.id), matching: matching,
+                                       portraitIDs: Set(communityMembers.filter { $0.headshot != nil }.map(\.id)),
+                                       featuredID: "credit-joseph-simpson")
         }
         let newGlass = lastTuning?.glassOpacity != tuning.glassOpacity ? glass(tuning.glassOpacity) : nil
         self.reduceMotion = reduceMotion
-        for person in mockPeople {
+        for person in communityMembers {
             guard let orb = orbs[person.id], let target = targets[person.id] else { continue }
             let radius = layout.memberRadius * (selected == person.id ? 1.24 : 1)
             orb.shell.scale = .init(repeating: radius)
             if let newGlass { orb.shell.model?.materials = [newGlass] }
-            orb.root.components.set(OpacityComponent(opacity: role == nil || role == person.role ? 1 : 0.22))
+            orb.root.components.set(OpacityComponent(opacity: person.matches(role) ? 1 : 0.22))
             if let face = attach(person.id, from: attachments, to: orb.root) {
                 // The sphere mesh and the billboard share an unrotated origin.
                 // Measure attachment-local units before scaling, without the USDA anchor's 1.7x.
@@ -419,7 +419,7 @@ fileprivate struct CommunitySliders: View {
         }
     }
 }
-fileprivate enum Role: String, CaseIterable, Identifiable {
+fileprivate enum Role: String, Decodable, CaseIterable, Identifiable {
     case developer = "Developer"
     case designer = "Designer"
     case artist = "Artist"
@@ -428,7 +428,7 @@ fileprivate enum Role: String, CaseIterable, Identifiable {
 
     var id: String { rawValue }
 }
-fileprivate enum AppTag: String, CaseIterable, Identifiable {
+fileprivate enum AppTag: String, Decodable, CaseIterable, Identifiable {
     case design
     case code
     case video
@@ -499,25 +499,69 @@ fileprivate enum AppTag: String, CaseIterable, Identifiable {
     }
 }
 
-fileprivate struct ProfileDestination: Identifiable {
-    let title: String
-    let url: URL
-    var id: URL { url }
+fileprivate enum DestinationKind: String, Decodable {
+    case link, appStore, testFlight, productWebsite, appCollection
 
-    init?(_ title: String, _ address: String) {
-        guard let components = URLComponents(string: address),
-              components.scheme == "https", components.host?.isEmpty == false,
-              let url = components.url else { return nil }
-        self.title = title
-        self.url = url
+    var label: String? {
+        switch self {
+        case .link: nil
+        case .appStore: "App Store"
+        case .testFlight: "TestFlight beta"
+        case .productWebsite: "Product website"
+        case .appCollection: "App collection"
+        }
     }
 }
 
-fileprivate struct Person: Identifiable {
-    let id: Int
-    let name: String
+fileprivate struct ProfileDestination: Identifiable, Decodable {
     let title: String
-    let role: Role
+    let url: URL
+    let notes: String?
+    let kind: DestinationKind
+    var id: URL { url }
+
+    var kindCaption: String? {
+        guard let label = kind.label, !title.localizedCaseInsensitiveContains(label) else { return nil }
+        return label
+    }
+}
+
+fileprivate enum PortraitMode: String, Decodable {
+    case lift, original, placeholder
+}
+
+/// Fractional coordinates in the orientation-normalized source photo, measured from top left.
+fileprivate struct PortraitCrop: Decodable {
+    let x, y, width, height: CGFloat
+
+    func apply(to image: CGImage) -> CGImage? {
+        let w = CGFloat(image.width), h = CGFloat(image.height)
+        let rect = CGRect(x: x * w, y: y * h, width: width * w, height: height * h)
+        return image.cropping(to: rect.integral.intersection(CGRect(x: 0, y: 0, width: w, height: h)))
+    }
+}
+
+/// The bundled export retains the source credit values alongside presentation overrides.
+fileprivate struct ContributorCredit: Decodable {
+    let id: String
+    let name: String
+    let title: String?
+    let company: String?
+    let bio: String?
+    let roles: Set<Role>
+    let interests: [AppTag]
+    let portrait: String?
+    let portraitMode: PortraitMode
+    let portraitCrop: PortraitCrop?
+    let links: [ProfileDestination]
+    let apps: [ProfileDestination]
+}
+
+fileprivate struct Person: Identifiable {
+    let id: String
+    let name: String
+    let title: String?
+    let roles: Set<Role>
     let headshot: String?
     let accentColor: Color
     let interests: [AppTag]
@@ -525,14 +569,18 @@ fileprivate struct Person: Identifiable {
     var bio: String?
     var links: [ProfileDestination] = []
     var apps: [ProfileDestination] = []
-    var suppliedSample = false
+    var portraitMode: PortraitMode = .lift
+    var portraitCrop: PortraitCrop?
+    var isContributor = false
 
     var initials: String {
         name.split(separator: " ").prefix(2).compactMap(\.first).map(String.init).joined()
     }
+
+    func matches(_ role: Role?) -> Bool { role.map(roles.contains) ?? true }
 }
 
-fileprivate let mockPeople: [Person] = {
+fileprivate let fictionalMembers: [Person] = {
     func member(_ id: Int, _ name: String, _ title: String, _ role: Role, _ asset: String?) -> Person {
         let topics: [AppTag]
         switch role {
@@ -543,7 +591,7 @@ fileprivate let mockPeople: [Person] = {
         case .producer: topics = [.audio, .video, .education]
         }
         let colors = SharedVisionsBrand.personAccents
-        return Person(id: id, name: name, title: title, role: role, headshot: asset,
+        return Person(id: "prototype-\(id)", name: name, title: title, roles: [role], headshot: asset,
                       accentColor: colors[id % colors.count], interests: Array(topics.prefix(1 + id % 3)))
     }
 
@@ -553,19 +601,6 @@ fileprivate let mockPeople: [Person] = {
         member(index, entry.name, entry.title, Role(rawValue: entry.role) ?? .artist,
                ["Persona14", "Persona18"].contains(entry.asset) ? nil : entry.asset)
     }
-
-    var joseph = member(20, "Joseph Simpson", "visionOS Developer", .developer, nil)
-    joseph.suppliedSample = true
-    joseph.company = "Step into Vision"
-    joseph.bio = "I share practical visionOS example code, articles, labs, guides, newsletters, and community resources through Step Into Vision, and host weekly Office Hours for visionOS developers."
-    joseph.links = [
-        ProfileDestination("Step Into Vision", "https://stepinto.vision"),
-        ProfileDestination("LinkedIn", "https://www.linkedin.com/in/vrhermit/")
-    ].compactMap { $0 }
-    joseph.apps = [
-        ProfileDestination("Project Graveyard — App Store", "https://apps.apple.com/au/app/project-graveyard/id6476829074")
-    ].compactMap { $0 }
-    result.append(joseph)
 
     // Fictional workshop participants. Only the twelve audited adult stock
     // images are used, once each. Other profiles use a unique monogram.
@@ -607,7 +642,47 @@ fileprivate let mockPeople: [Person] = {
         person.bio = bio
         result.append(person)
     }
-    return result
+    // Alternate the catalogue personas with the existing workshop profiles.
+    let personas = Array(result.prefix(20))
+    let workshop = Array(result.dropFirst(20))
+    return workshop.indices.flatMap { index in
+        index < personas.count ? [personas[index], workshop[index]] : [workshop[index]]
+    }
+}()
+
+fileprivate let communityMembers: [Person] = {
+    let credits: [ContributorCredit]
+    do {
+        #if CONCEPT012D_VERIFY
+        let url = URL(fileURLWithPath: "SharedVisionsConcepts01/App/Generated/Concept012dContributors.json")
+        #else
+        guard let url = Bundle.main.url(forResource: "Concept012dContributors", withExtension: "json") else {
+            preconditionFailure("Missing bundled Concept012dContributors.json")
+        }
+        #endif
+        credits = try JSONDecoder().decode([ContributorCredit].self, from: Data(contentsOf: url))
+    } catch {
+        preconditionFailure("Invalid Concept012d contributor export: \(error)")
+    }
+    let capacity = 50
+    precondition(credits.count <= capacity && credits.count + fictionalMembers.count >= capacity)
+    let colors = SharedVisionsBrand.personAccents
+    let contributors = credits.enumerated().map { index, credit in
+        Person(id: "credit-\(credit.id)", name: credit.name, title: credit.title,
+               roles: credit.roles, headshot: credit.portrait, accentColor: colors[index % colors.count],
+               interests: credit.interests, company: credit.company, bio: credit.bio,
+               links: credit.links, apps: credit.apps, portraitMode: credit.portraitMode,
+               portraitCrop: credit.portraitCrop, isContributor: true)
+    }
+
+    // Interleave both populations before assigning dome seats; IDs never depend on the seat.
+    var real = contributors.makeIterator()
+    var fictional = fictionalMembers.makeIterator()
+    return (0..<capacity).map { index in
+        let before = index * contributors.count / capacity
+        let after = (index + 1) * contributors.count / capacity
+        return after > before ? real.next()! : fictional.next()!
+    }
 }()
 
 @MainActor
@@ -616,18 +691,27 @@ fileprivate final class PersonaPortraitStore {
     static let shared = PersonaPortraitStore()
     private var portraits: [String: UIImage] = [:]
     private var unavailable: Set<String> = []
+    private var croppedOriginals: [String: UIImage] = [:]
 
     func portrait(for person: Person) -> UIImage? {
-        person.headshot.flatMap { portraits[$0] }
+        person.headshot.flatMap { portraits[$0] ?? croppedOriginals[$0] }
     }
 
     /// Called from the immersive view's cancellable task. One Vision request
     /// at a time bounds peak memory as the gallery opens.
     func loadIfNeeded(for people: [Person]) async {
-        for asset in people.compactMap(\.headshot) {
+        // Frame reviewed originals first so that even a failed lift keeps the intended crop.
+        for person in people where person.portraitCrop != nil {
+            guard let asset = person.headshot, croppedOriginals[asset] == nil,
+                  let source = UIImage(named: asset)?.cgImage,
+                  let cropped = person.portraitCrop?.apply(to: source) else { continue }
+            croppedOriginals[asset] = UIImage(cgImage: cropped)
+        }
+        for person in people where person.portraitMode == .lift {
             guard !Task.isCancelled else { return }
-            guard portraits[asset] == nil, !unavailable.contains(asset) else { continue }
-            guard let cgImage = UIImage(named: asset)?.cgImage else {
+            guard let asset = person.headshot, portraits[asset] == nil,
+                  !unavailable.contains(asset) else { continue }
+            guard let cgImage = (croppedOriginals[asset] ?? UIImage(named: asset))?.cgImage else {
                 unavailable.insert(asset)
                 continue
             }
@@ -716,7 +800,8 @@ fileprivate struct PersonAttachment: View {
         .grayscale(matchesFilter ? 0 : 1)
         .allowsHitTesting(matchesFilter)
         .accessibilityHidden(!matchesFilter)
-        .accessibilityLabel("\(person.name), \(person.title)")
+        .accessibilityLabel([person.name, person.title].compactMap { $0 }.joined(separator: ", "))
+        .accessibilityIdentifier("community.member.\(person.id)")
         .accessibilityValue(person.interests.map(\.label).joined(separator: ", "))
         .accessibilityHint("Opens member profile")
         .accessibilityAddTraits(isSelected ? .isSelected : [])
@@ -748,9 +833,11 @@ fileprivate struct PersonSelectionOverlay: View {
                 VStack(alignment: .leading, spacing: 3) {
                     Text(person.name).font(SharedVisionsFont.semiBold(.title))
                         .accessibilityAddTraits(.isHeader)
-                    Text(person.title).font(SharedVisionsFont.medium(.headline))
-                        .foregroundStyle(person.accentColor)
-                        .accessibilityLabel("Role, \(person.title)")
+                    if let title = person.title {
+                        Text(verbatim: title).font(SharedVisionsFont.medium(.headline))
+                            .foregroundStyle(person.accentColor)
+                            .accessibilityLabel("Role, \(title)")
+                    }
                 }
                 Spacer(minLength: 12)
                 Button("Close profile", systemImage: "xmark", action: onClose)
@@ -760,7 +847,8 @@ fileprivate struct PersonSelectionOverlay: View {
             Divider()
             ViewThatFits(in: .vertical) {
                 details.fixedSize(horizontal: false, vertical: true)
-                ScrollView { details }.scrollBounceBehavior(.basedOnSize)
+                ScrollableProfileDetails { details }
+                    .frame(maxHeight: .infinity)
             }
         }
         .padding(24)
@@ -776,9 +864,11 @@ fileprivate struct PersonSelectionOverlay: View {
             if let bio = person.bio { field("Bio", bio) }
             destinations("Links", person.links)
             destinations("Apps", person.apps)
-            Text(person.suppliedSample ? "Supplied sample profile" : "Fictional prototype member")
-                .font(SharedVisionsFont.light(.footnote))
-                .foregroundStyle(.secondary)
+            if !person.isContributor {
+                Text("Fictional prototype member")
+                    .font(SharedVisionsFont.light(.footnote))
+                    .foregroundStyle(.secondary)
+            }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
     }
@@ -797,16 +887,149 @@ fileprivate struct PersonSelectionOverlay: View {
                 Text(heading).font(SharedVisionsFont.medium(.footnote)).foregroundStyle(.secondary)
                 ForEach(records) { record in
                     Link(destination: record.url) {
-                        Label(record.title, systemImage: "arrow.up.right")
-                            .font(SharedVisionsFont.medium(.callout))
-                            .frame(minHeight: 44, alignment: .leading)
+                        VStack(alignment: .leading, spacing: 3) {
+                            Label(record.title, systemImage: "arrow.up.right")
+                                .font(SharedVisionsFont.medium(.callout))
+                                .foregroundStyle(.white)
+                            if let kind = record.kindCaption {
+                                Text(kind).font(SharedVisionsFont.medium(.footnote)).foregroundStyle(.secondary)
+                            }
+                            if let notes = record.notes {
+                                Text(verbatim: notes).font(SharedVisionsFont.light(.footnote))
+                                    .foregroundStyle(.white.opacity(0.85))
+                            }
+                        }
+                        .multilineTextAlignment(.leading)
+                        .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
                     }
-                    .accessibilityLabel("\(record.title), opens external link")
+                    .accessibilityLabel([record.title, record.kindCaption, record.notes].compactMap { $0 }.joined(separator: ", "))
+                    .accessibilityHint("Opens external link")
                 }
             }
         }
     }
 }
+
+/// A long credit has one native scroll view for touch, accessibility scrolling,
+/// and the gaze-and-pinch paging buttons. Short credits use their intrinsic height.
+fileprivate struct ScrollableProfileDetails<Content: View>: UIViewControllerRepresentable {
+    @ViewBuilder let content: Content
+    @Environment(\.openURL) private var openURL
+
+    func makeUIViewController(context: Context) -> ProfileScrollController {
+        let body = AnyView(content.environment(\.openURL, openURL))
+        return ProfileScrollController(body: body)
+    }
+
+    func updateUIViewController(_ controller: ProfileScrollController, context: Context) {
+        // PersonSelectionOverlay is keyed by member ID. Its local credit data is immutable.
+    }
+}
+
+@MainActor
+fileprivate final class ProfilePageButton: UIButton {
+    override func accessibilityActivate() -> Bool {
+        guard isEnabled else { return false }
+        sendActions(for: .primaryActionTriggered)
+        return true
+    }
+}
+
+@MainActor
+fileprivate final class ProfileScrollController: UIViewController, UIScrollViewDelegate {
+    private let scroll = UIScrollView()
+    private let bodyController: UIHostingController<AnyView>
+    private let previousPage = ProfilePageButton(type: .system)
+    private let nextPage = ProfilePageButton(type: .system)
+
+    init(body: AnyView) {
+        bodyController = UIHostingController(rootView: body)
+        super.init(nibName: nil, bundle: nil)
+    }
+
+    @available(*, unavailable)
+    required init?(coder: NSCoder) { fatalError() }
+
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        view.backgroundColor = .clear
+        scroll.delegate = self
+        scroll.contentInsetAdjustmentBehavior = .never
+        scroll.accessibilityIdentifier = "community.profile.details"
+        scroll.alwaysBounceVertical = true
+        let buttons = UIStackView(arrangedSubviews: [previousPage, nextPage])
+        buttons.spacing = 8
+        for (button, forward) in [(previousPage, false), (nextPage, true)] {
+            var configuration = UIButton.Configuration.bordered()
+            configuration.cornerStyle = .capsule
+            configuration.image = UIImage(systemName: forward ? "chevron.down" : "chevron.up")
+            button.configuration = configuration
+            button.accessibilityLabel = forward ? "Scroll profile down" : "Scroll profile up"
+            button.addAction(UIAction { [weak self] _ in self?.page(forward: forward) }, for: .primaryActionTriggered)
+            button.widthAnchor.constraint(equalToConstant: 48).isActive = true
+        }
+        view.addSubview(scroll)
+        view.addSubview(buttons)
+        scroll.translatesAutoresizingMaskIntoConstraints = false
+        buttons.translatesAutoresizingMaskIntoConstraints = false
+
+        addChild(bodyController)
+        let body = bodyController.view!
+        body.backgroundColor = .clear
+        bodyController.sizingOptions = .intrinsicContentSize
+        body.translatesAutoresizingMaskIntoConstraints = false
+        scroll.addSubview(body)
+        bodyController.didMove(toParent: self)
+        let guide = scroll.contentLayoutGuide
+        NSLayoutConstraint.activate([
+            scroll.topAnchor.constraint(equalTo: view.topAnchor),
+            scroll.leadingAnchor.constraint(equalTo: view.leadingAnchor),
+            scroll.trailingAnchor.constraint(equalTo: view.trailingAnchor),
+            scroll.bottomAnchor.constraint(equalTo: buttons.topAnchor, constant: -6),
+            buttons.trailingAnchor.constraint(equalTo: view.trailingAnchor),
+            buttons.bottomAnchor.constraint(equalTo: view.bottomAnchor),
+            buttons.heightAnchor.constraint(equalToConstant: 44),
+            body.topAnchor.constraint(equalTo: guide.topAnchor),
+            body.leadingAnchor.constraint(equalTo: guide.leadingAnchor),
+            body.trailingAnchor.constraint(equalTo: guide.trailingAnchor),
+            body.bottomAnchor.constraint(equalTo: guide.bottomAnchor),
+            body.widthAnchor.constraint(equalTo: scroll.frameLayoutGuide.widthAnchor)
+        ])
+    }
+
+    override func viewDidLayoutSubviews() {
+        super.viewDidLayoutSubviews()
+        // A constrained fitting width is essential for multiline biographies.
+        let width = scroll.bounds.width
+        guard width > 0 else { return }
+        let size = bodyController.sizeThatFits(in: CGSize(width: width, height: .greatestFiniteMagnitude))
+        bodyController.preferredContentSize = CGSize(width: width, height: size.height)
+        if heightConstraint == nil {
+            heightConstraint = bodyController.view.heightAnchor.constraint(equalToConstant: size.height)
+            heightConstraint?.isActive = true
+        } else if heightConstraint?.constant != size.height {
+            heightConstraint?.constant = size.height
+        }
+        updateButtons()
+    }
+
+    private var heightConstraint: NSLayoutConstraint?
+    private var end: CGFloat { max(0, scroll.contentSize.height - scroll.bounds.height) }
+
+    private func page(forward: Bool) {
+        let step = max(44, scroll.bounds.height - 32)
+        let y = min(end, max(0, scroll.contentOffset.y + (forward ? step : -step)))
+        scroll.setContentOffset(CGPoint(x: 0, y: y), animated: !UIAccessibility.isReduceMotionEnabled)
+    }
+
+    func scrollViewDidScroll(_ scrollView: UIScrollView) { updateButtons() }
+
+    private func updateButtons() {
+        previousPage.isEnabled = scroll.contentOffset.y > 1
+        nextPage.isEnabled = scroll.contentOffset.y < end - 1
+    }
+}
+
 // MARK: - Discovery layout (also exercised by Tools/verify_concept012d.sh)
 
 /// Coordinates on the unfolded dome are (horizontal azimuth × radius, eye-relative
@@ -873,7 +1096,10 @@ fileprivate struct DiscoveryLayout {
     }
 
     private func obstacles(padding: SIMD2<Float>) -> [Bounds] {
-        [Bounds(center: .zero, half: SIMD2(repeating: documentaryRadius) + padding),
+        // Large spheres subtend more vertical angle for a seated viewer than
+        // their flat silhouette suggests. Pad the elevated rim at large tunings.
+        let verticalMargin = max(0, documentaryRadius - 0.28) * 0.5
+        return [Bounds(center: .zero, half: SIMD2(documentaryRadius, documentaryRadius + verticalMargin) + padding),
          Bounds(center: filterCenter, half: filterHalfSize + padding)]
     }
 
@@ -919,8 +1145,8 @@ fileprivate struct DiscoveryLayout {
         return candidates
     }
 
-    func positions(ids: [Int], matching: Set<Int>?, portraitIDs: Set<Int> = [],
-                   featuredID: Int? = nil) -> [Int: SIMD3<Float>] {
+    func positions(ids: [String], matching: Set<String>?, portraitIDs: Set<String> = [],
+                   featuredID: String? = nil) -> [String: SIMD3<Float>] {
         guard !ids.isEmpty else { return [:] }
         let pool = seats(count: ids.count)
 
@@ -928,7 +1154,7 @@ fileprivate struct DiscoveryLayout {
         // the entire field without leaving large empty patches.
         var unused = Array(pool.indices)
         var minimumDistances = Array(repeating: Float.infinity, count: pool.count)
-        var original: [Int: Int] = [:]
+        var original: [String: Int] = [:]
         var previous = unused.min { simd_length_squared(pool[$0] - filterCenter) <
                                     simd_length_squared(pool[$1] - filterCenter) }!
         for id in ids {
@@ -945,7 +1171,7 @@ fileprivate struct DiscoveryLayout {
         // Keep the supplied member and a mix of full-colour photographs within
         // the initial view. Swap occupancy only; geometry and identities stay stable.
         let central = ids.sorted { lhs, rhs in
-            func centrality(_ id: Int) -> Float {
+            func centrality(_ id: String) -> Float {
                 let p = pool[original[id]!]
                 return p.x * p.x + p.y * p.y * 1.4
             }
@@ -977,8 +1203,8 @@ fileprivate struct DiscoveryLayout {
         let active = ids.filter(matching.contains)
         var front = Array(ranked.prefix(active.count))
         var occupied = Set(front)
-        var result: [Int: Int] = [:]
-        func nearest(to id: Int, among indices: [Int]) -> Int {
+        var result: [String: Int] = [:]
+        func nearest(to id: String, among indices: [Int]) -> Int {
             let start = pool[original[id]!]
             return indices.min { simd_length_squared(pool[$0] - start) < simd_length_squared(pool[$1] - start) }!
         }

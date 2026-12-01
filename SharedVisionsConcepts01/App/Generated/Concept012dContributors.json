@@ -1,0 +1,1222 @@
+[
+  {
+    "id": "alan-moore",
+    "name": "Alan Moore",
+    "sourceName": "Alan Moore",
+    "title": "Retired developer",
+    "company": "Co-op Source",
+    "bio": "He’s just this guy, you know…",
+    "links": [],
+    "apps": [],
+    "roles": [
+      "Developer"
+    ],
+    "interests": [
+      "code"
+    ],
+    "portrait": null,
+    "portraitMode": "placeholder",
+    "source": {
+      "imageFile": "",
+      "imageStatus": "No profile image",
+      "links": []
+    }
+  },
+  {
+    "id": "amir",
+    "name": "Amir Berenjian",
+    "sourceName": "Amir",
+    "title": "Immersive Film Maker, App designer",
+    "company": "REM5 Studios",
+    "bio": "Amir Berenjian is the CEO of REM5 Studios, with over a decade of experience creating immersive experiences across VR, AR, spatial computing, and AI. He has led global productions and deployments that have reached over 100,000 users, working with partners ranging from schools to Fortune 500 companies. Amir focuses on designing and executing immersive solutions at scale that turn complex ideas into impactful, real-world experiences.",
+    "links": [
+      {
+        "title": "Website // Portfolio",
+        "url": "https://www.rem5studios.com",
+        "kind": "link"
+      }
+    ],
+    "apps": [],
+    "roles": [
+      "Videographer",
+      "Designer"
+    ],
+    "interests": [
+      "video",
+      "design"
+    ],
+    "portrait": "Contributor-amir-berenjian-38",
+    "portraitMode": "lift",
+    "portraitCrop": {
+      "x": 0.4443359375,
+      "y": 0.2928257687,
+      "width": 0.1201171875,
+      "height": 0.1800878477
+    },
+    "source": {
+      "imageFile": "images/amir-berenjian-38.jpg",
+      "imageStatus": "Included",
+      "links": [
+        {
+          "url": "https://www.rem5studios.com",
+          "text": "Website // Portfolio"
+        }
+      ]
+    }
+  },
+  {
+    "id": "andrew-leitch",
+    "name": "Andrew Leitch",
+    "sourceName": "Andrew Leitch",
+    "title": "Experience Designer/Filmmaker",
+    "company": "Betaville",
+    "bio": "I’m an Experience Designer, Filmmaker and Composer, and am currently pulling from all three disciplines to craft immersive cinematic experiences",
+    "links": [],
+    "apps": [],
+    "roles": [
+      "Designer",
+      "Videographer",
+      "Artist"
+    ],
+    "interests": [
+      "design",
+      "video",
+      "music"
+    ],
+    "portrait": "Contributor-andrew-leitch-25",
+    "portraitMode": "lift",
+    "source": {
+      "imageFile": "images/andrew-leitch-25.png",
+      "imageStatus": "Included",
+      "links": []
+    }
+  },
+  {
+    "id": "anthony-maes",
+    "name": "Anthony Maes",
+    "sourceName": "Anthony Maes",
+    "title": "Founder, Engineer",
+    "company": "Acute Immersive",
+    "bio": "AR/Tesla Engineer turned Immersive Video infrastructure builder",
+    "links": [
+      {
+        "title": "Acute Immersive",
+        "url": "https://acuteimmersive.com",
+        "kind": "link"
+      }
+    ],
+    "apps": [],
+    "roles": [
+      "Developer"
+    ],
+    "interests": [
+      "code",
+      "video"
+    ],
+    "portrait": "Contributor-anthony-maes-47",
+    "portraitMode": "lift",
+    "source": {
+      "imageFile": "images/anthony-maes-47.jpg",
+      "imageStatus": "Included",
+      "links": [
+        {
+          "url": "https://acuteimmersive.com",
+          "text": "Acute Immersive"
+        }
+      ]
+    }
+  },
+  {
+    "id": "clem-boissiere",
+    "name": "Clem",
+    "sourceName": "Clem Boissiere",
+    "title": null,
+    "company": "sxp.studio",
+    "bio": "Indie Builder • Creative Technologist • XR & Apple Platforms\nex-Apple / Meta / TikTok • 🇫🇷🇺🇸",
+    "links": [
+      {
+        "title": "projects",
+        "url": "https://sxp.studio",
+        "kind": "link"
+      }
+    ],
+    "apps": [],
+    "roles": [],
+    "interests": [],
+    "portrait": "Contributor-clem-23",
+    "portraitMode": "lift",
+    "source": {
+      "imageFile": "images/clem-23.png",
+      "imageStatus": "Included",
+      "links": [
+        {
+          "url": "https://sxp.studio",
+          "text": "projects"
+        }
+      ]
+    }
+  },
+  {
+    "id": "florent-morin",
+    "name": "Florent Morin",
+    "sourceName": "Florent Morin",
+    "title": null,
+    "company": null,
+    "bio": "CTO @ ClearSurgery, the first CE-marked immersive surgical app running on Apple Vision Pro.\nCo-founder @ STUDIO·84 collective. Creator of MVConverter and MVPlayer.app.",
+    "links": [
+      {
+        "title": "LinkedIn",
+        "url": "https://www.linkedin.com/in/florentmorin/",
+        "kind": "link"
+      }
+    ],
+    "apps": [],
+    "roles": [
+      "Developer"
+    ],
+    "interests": [
+      "code"
+    ],
+    "portrait": "Contributor-florent-morin-39",
+    "portraitMode": "lift",
+    "source": {
+      "imageFile": "images/florent-morin-39.jpeg",
+      "imageStatus": "Included",
+      "links": [
+        {
+          "url": "https://www.linkedin.com/in/florentmorin/",
+          "text": "LinkedIn"
+        }
+      ]
+    }
+  },
+  {
+    "id": "grant-hinkson",
+    "name": "Grant Hinkson",
+    "sourceName": "Grant Hinkson",
+    "title": "XR Creator | Technologist | Artist",
+    "company": "Parietal Lab, LLC",
+    "bio": "Grant Hinkson is a multi-disciplinary technologist and artist working at the intersection of design, software, and music. He's the creator of the Apple-featured immersive art experience CONNECTOME, and builds spatial and XR experiences across visionOS, Meta Quest, and beyond, alongside original music and physical installations. Through his studio, Parietal Lab, Grant has created and published four titles on the Meta Horizon Store: CONNECTOME, CONSTELLATIONS: Touch the Stars (a connect-the-dots night sky experience), Project Hydra: Iterations, and Retro 3D. Prior to founding Parietal Lab, Grant spent nearly nine years leading design prototyping as Head of Design Engineering within Amazon's Devices and Services Design Group. Earlier in his career, he worked on Xbox Music and Video at Microsoft. Grant is based in Seattle.",
+    "links": [
+      {
+        "title": "Personal",
+        "url": "https://www.granthinkson.com",
+        "kind": "link"
+      },
+      {
+        "title": "Parietal Lab",
+        "url": "https://www.parietallab.com",
+        "kind": "link"
+      },
+      {
+        "title": "LinkedIn",
+        "url": "https://www.linkedin.com/in/granthinkson/",
+        "kind": "link"
+      },
+      {
+        "title": "SubStack",
+        "url": "https://granthnk.substack.com",
+        "kind": "link"
+      },
+      {
+        "title": "Instagram",
+        "url": "https://www.instagram.com/granthnk",
+        "kind": "link"
+      },
+      {
+        "title": "YouTube",
+        "url": "https://www.youtube.com/@granthnk",
+        "kind": "link"
+      }
+    ],
+    "apps": [],
+    "roles": [
+      "Artist",
+      "Developer",
+      "Designer"
+    ],
+    "interests": [
+      "design",
+      "code",
+      "music"
+    ],
+    "portrait": "Contributor-grant-hinkson-52",
+    "portraitMode": "lift",
+    "source": {
+      "imageFile": "images/grant-hinkson-52.jpg",
+      "imageStatus": "Included",
+      "links": [
+        {
+          "url": "https://www.granthinkson.com",
+          "text": "Personal"
+        },
+        {
+          "url": "https://www.parietallab.com",
+          "text": "Parietal Lab"
+        },
+        {
+          "url": "https://www.linkedin.com/in/granthinkson/",
+          "text": "LinkedIn"
+        },
+        {
+          "url": "https://granthnk.substack.com",
+          "text": "SubStack"
+        },
+        {
+          "url": "https://www.instagram.com/granthnk",
+          "text": "Instagram"
+        },
+        {
+          "url": "https://www.youtube.com/@granthnk",
+          "text": "YouTube"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ian-hamilton",
+    "name": "Ian Hamilton",
+    "sourceName": "Ian Hamilton",
+    "title": "Journalist",
+    "company": null,
+    "bio": "Writer, editor and journalist focused on VR technology for nearly 15 years.",
+    "links": [
+      {
+        "title": "Good Virtual Reality",
+        "url": "http://www.goodvirtualreality.com",
+        "kind": "link"
+      }
+    ],
+    "apps": [],
+    "roles": [],
+    "interests": [],
+    "portrait": null,
+    "portraitMode": "placeholder",
+    "source": {
+      "imageFile": "",
+      "imageStatus": "No profile image",
+      "links": [
+        {
+          "url": "http://www.goodvirtualreality.com",
+          "text": "Good Virtual Reality"
+        }
+      ]
+    }
+  },
+  {
+    "id": "jeffrey-berthiaume",
+    "name": "Jeffrey Berthiaume",
+    "sourceName": "Jeffrey Berthiaume",
+    "title": "Sr. Innovator",
+    "company": "Southwest Airlines",
+    "bio": "Jeffrey Berthiaume is a senior innovator, XR developer, and early spatial computing pioneer whose career has spanned iOS, AR, VR, and immersive experience design. In the early days of Apple Vision Pro, he was part of the emerging group of creators exploring how the platform could move beyond novelty into meaningful, real-world use. His work blends technical execution with storytelling and product vision, with a focus on making new technology feel useful, intuitive, and human.",
+    "links": [
+      {
+        "title": "Blog",
+        "url": "https://jeffreality.com",
+        "kind": "link"
+      },
+      {
+        "title": "Github",
+        "url": "https://github.com/jeffreality",
+        "kind": "link"
+      }
+    ],
+    "apps": [],
+    "roles": [
+      "Developer",
+      "Designer"
+    ],
+    "interests": [
+      "code",
+      "design"
+    ],
+    "portrait": "Contributor-jeffrey-berthiaume-17",
+    "portraitMode": "lift",
+    "source": {
+      "imageFile": "images/jeffrey-berthiaume-17.png",
+      "imageStatus": "Included",
+      "links": [
+        {
+          "url": "https://jeffreality.com",
+          "text": "Blog"
+        },
+        {
+          "url": "https://github.com/jeffreality",
+          "text": "Github"
+        }
+      ]
+    }
+  },
+  {
+    "id": "jimmy-balladares",
+    "name": "Jimmy Balladares",
+    "sourceName": "Jimmy Balladares",
+    "title": "Software Developer",
+    "company": null,
+    "bio": "Exploring and creating for Apple Vision Pro",
+    "links": [],
+    "apps": [],
+    "roles": [
+      "Developer"
+    ],
+    "interests": [
+      "code"
+    ],
+    "portrait": null,
+    "portraitMode": "placeholder",
+    "source": {
+      "imageFile": "",
+      "imageStatus": "No profile image",
+      "links": []
+    }
+  },
+  {
+    "id": "joseph-simpson",
+    "name": "Joseph Simpson",
+    "sourceName": "Joseph Simpson",
+    "title": "visionOS Developer",
+    "company": "Step into Vision",
+    "bio": "I share practical visionOS example code, articles, labs, guides, newsletters, and community resources through Step Into Vision, and host weekly Office Hours for visionOS developers.",
+    "links": [
+      {
+        "title": "Step Into Vision",
+        "url": "https://stepinto.vision",
+        "kind": "link"
+      },
+      {
+        "title": "LinkedIn",
+        "url": "https://www.linkedin.com/in/vrhermit/",
+        "kind": "link"
+      }
+    ],
+    "apps": [
+      {
+        "title": "Project Graveyard — App Store",
+        "url": "https://apps.apple.com/au/app/project-graveyard/id6476829074",
+        "kind": "appStore"
+      }
+    ],
+    "roles": [
+      "Developer"
+    ],
+    "interests": [
+      "code",
+      "education"
+    ],
+    "portrait": "Contributor-joseph-simpson-3",
+    "portraitMode": "lift",
+    "source": {
+      "imageFile": "images/joseph-simpson-3.jpeg",
+      "imageStatus": "Included",
+      "links": [
+        {
+          "url": "https://stepinto.vision/",
+          "text": "Step Into Vision"
+        },
+        {
+          "url": "https://www.linkedin.com/in/vrhermit/",
+          "text": "LinkedIn"
+        }
+      ],
+      "creditRole": "visionOS developer, writer, community builder",
+      "company": "Step Into Vision",
+      "bio": "Learning, sharing, and teaching visionOS development.",
+      "overrideBasis": "User-supplied Concept012d profile, baseline d6673ff."
+    }
+  },
+  {
+    "id": "luca-ban",
+    "name": "Luca Ban",
+    "sourceName": "Luca Ban",
+    "title": "developer",
+    "company": null,
+    "bio": "“With a heart for board games, I hope to bring their charm into your living space.”\n— Luca Ban",
+    "links": [
+      {
+        "title": "Indie Studio",
+        "url": "https://craftingtable.studio/",
+        "kind": "link"
+      }
+    ],
+    "apps": [],
+    "roles": [
+      "Developer"
+    ],
+    "interests": [
+      "code",
+      "gaming"
+    ],
+    "portrait": "Contributor-luca-ban-54",
+    "portraitMode": "lift",
+    "source": {
+      "imageFile": "images/luca-ban-54.jpg",
+      "imageStatus": "Included",
+      "links": [
+        {
+          "url": "https://craftingtable.studio/",
+          "text": "Indie Studio"
+        }
+      ]
+    }
+  },
+  {
+    "id": "mathew-spendlove",
+    "name": "Mathew Spendlove",
+    "sourceName": "Mathew Spendlove",
+    "title": "Motion Design Director / Creative Technologist",
+    "company": "Matador Motion",
+    "bio": "Mathew Spendlove is a London-based Creative Technologist and founder of Matador Motion. With a background spanning over 14 years in motion design, 3D and immersive experiences, he's now exploring the possibilities of spatial computing through developing for Apple Vision Pro. His interests lie in bringing together creativity, technology and interaction to create experiences that go beyond traditional screens.",
+    "links": [
+      {
+        "title": "Website",
+        "url": "https://www.matadormotion.com/",
+        "kind": "link",
+        "notes": "(this is placeholder and will be updated soon)."
+      }
+    ],
+    "apps": [],
+    "roles": [
+      "Designer",
+      "Developer"
+    ],
+    "interests": [
+      "design",
+      "model",
+      "code"
+    ],
+    "portrait": "Contributor-mathew-spendlove-55",
+    "portraitMode": "lift",
+    "source": {
+      "imageFile": "images/mathew-spendlove-55.jpg",
+      "imageStatus": "Included",
+      "links": [
+        {
+          "url": "https://www.matadormotion.com/",
+          "text": "Website",
+          "notes": "(this is placeholder and will be updated soon)."
+        }
+      ]
+    }
+  },
+  {
+    "id": "melissa-randall",
+    "name": "Mel Randall",
+    "sourceName": "Melissa Randall",
+    "title": "Creative Director",
+    "company": "Arluma Studios",
+    "bio": "I'm a creative director, musician and full stack product designer. I have a passion for building immersive experiences and co-founded Arluma Studios as the foundation for my first visionOS app, Arluma360.",
+    "links": [],
+    "apps": [],
+    "roles": [
+      "Designer",
+      "Artist"
+    ],
+    "interests": [
+      "design",
+      "music"
+    ],
+    "portrait": null,
+    "portraitMode": "placeholder",
+    "source": {
+      "imageFile": "",
+      "imageStatus": "No profile image",
+      "links": []
+    }
+  },
+  {
+    "id": "miguel-garcia-gonzalez",
+    "name": "Miguel Garcia Gonzalez",
+    "sourceName": "Miguel Garcia Gonzalez",
+    "title": "Developer",
+    "company": "Augmenos",
+    "bio": "Supply chain professional turned spatial computing geek.",
+    "links": [
+      {
+        "title": "Website",
+        "url": "https://www.augmenos.com",
+        "kind": "link"
+      },
+      {
+        "title": "LinkedIn",
+        "url": "https://www.linkedin.com/in/augmenos/",
+        "kind": "link"
+      },
+      {
+        "title": "X",
+        "url": "https://x.com/AugmenosAVP",
+        "kind": "link"
+      }
+    ],
+    "apps": [
+      {
+        "title": "Apps",
+        "url": "https://linktr.ee/augmenos",
+        "kind": "appCollection"
+      }
+    ],
+    "roles": [
+      "Developer"
+    ],
+    "interests": [
+      "code"
+    ],
+    "portrait": "Contributor-miguel-garcia-gonzalez-37",
+    "portraitMode": "lift",
+    "source": {
+      "imageFile": "images/miguel-garcia-gonzalez-37.png",
+      "imageStatus": "Included",
+      "links": [
+        {
+          "url": "https://www.augmenos.com",
+          "text": "Website"
+        },
+        {
+          "url": "https://www.linkedin.com/in/augmenos/",
+          "text": "LinkedIn"
+        },
+        {
+          "url": "https://x.com/AugmenosAVP",
+          "text": "X"
+        },
+        {
+          "url": "https://linktr.ee/augmenos",
+          "text": "Apps"
+        }
+      ]
+    }
+  },
+  {
+    "id": "mike-bundy",
+    "name": "Mike Bundy",
+    "sourceName": "Mike Bundy",
+    "title": null,
+    "company": "Step Into Vision",
+    "bio": null,
+    "links": [],
+    "apps": [],
+    "roles": [],
+    "interests": [],
+    "portrait": null,
+    "portraitMode": "placeholder",
+    "source": {
+      "imageFile": "",
+      "imageStatus": "No profile image",
+      "links": [],
+      "creditRole": "?",
+      "bio": "Biotemp"
+    }
+  },
+  {
+    "id": "minji-lee",
+    "name": "Minji Lee",
+    "sourceName": "Minji Lee",
+    "title": null,
+    "company": null,
+    "bio": "* Swift Student Challenge 2020 winner\n* Apple Developer Academy @ POSTECH, Tech Mentor\n* Let's Vision 2024 Speaker",
+    "links": [],
+    "apps": [],
+    "roles": [
+      "Developer"
+    ],
+    "interests": [
+      "code",
+      "education"
+    ],
+    "portrait": "Contributor-minji-lee-53",
+    "portraitMode": "lift",
+    "source": {
+      "imageFile": "images/minji-lee-53.jpg",
+      "imageStatus": "Included",
+      "links": []
+    }
+  },
+  {
+    "id": "mo-sayyar",
+    "name": "Mo Sayyar",
+    "sourceName": "Mo Sayyar",
+    "title": "Design Leader",
+    "company": null,
+    "bio": "Design leader in XR, AI, and product innovation\nI’m a hands-on Design Leader with 19+ years of experience, including 8+ in immersive XR, spatial computing, and AI powered products.",
+    "links": [
+      {
+        "title": "Portfolio",
+        "url": "https://mosayyar.com/",
+        "kind": "link"
+      },
+      {
+        "title": "LinkedIn",
+        "url": "https://www.linkedin.com/in/mosayyar/",
+        "kind": "link"
+      }
+    ],
+    "apps": [],
+    "roles": [
+      "Designer"
+    ],
+    "interests": [
+      "design"
+    ],
+    "portrait": "Contributor-mo-sayyar-34",
+    "portraitMode": "lift",
+    "source": {
+      "imageFile": "images/mo-sayyar-34.jpg",
+      "imageStatus": "Included",
+      "links": [
+        {
+          "url": "https://mosayyar.com/",
+          "text": "Portfolio"
+        },
+        {
+          "url": "https://www.linkedin.com/in/mosayyar/",
+          "text": "LinkedIn"
+        }
+      ]
+    }
+  },
+  {
+    "id": "oliver-weidlich",
+    "name": "Oliver Weidlich",
+    "sourceName": "Oliver Weidlich",
+    "title": "Spatial Computing User Experience",
+    "company": "Contxtual",
+    "bio": "25 years in User Experience; research, strategy and design. Created two of our own apps for visionOS App Store and worked on client visionOS apps. UX Lead for Shared Visions",
+    "links": [
+      {
+        "title": "LinkedIn",
+        "url": "https://www.linkedin.com/in/oliverw/",
+        "kind": "link"
+      },
+      {
+        "title": "Spatial Computing",
+        "url": "https://www.contxtu.al/spatialcomputing",
+        "kind": "link"
+      }
+    ],
+    "apps": [
+      {
+        "title": "Day Ahead",
+        "url": "https://www.contxtu.al/dayahead",
+        "kind": "productWebsite"
+      }
+    ],
+    "roles": [
+      "Designer"
+    ],
+    "interests": [
+      "design"
+    ],
+    "portrait": "Contributor-oliver-weidlich-18",
+    "portraitMode": "lift",
+    "source": {
+      "imageFile": "images/oliver-weidlich-18.png",
+      "imageStatus": "Included",
+      "links": [
+        {
+          "url": "https://www.linkedin.com/in/oliverw/",
+          "text": "LinkedIn"
+        },
+        {
+          "url": "https://www.contxtu.al/spatialcomputing",
+          "text": "Spatial Computing"
+        },
+        {
+          "url": "https://www.contxtu.al/dayahead",
+          "text": "Day Ahead"
+        }
+      ]
+    }
+  },
+  {
+    "id": "om-chachad",
+    "name": "Om Chachad",
+    "sourceName": "Om Chachad",
+    "title": "Design Engineer",
+    "company": null,
+    "bio": "A student at USC, with an impeccable affection for great software. \nI've been a passionate Apple Platforms developer since 2021, creating apps that have been featured by Apple on the front page of the App Store--including two that have been on the visionOS App Store's front page since launch. My best work has been with Siri Shortcuts, creating workflows used by over a million people around the globe. At the end of the day, my goal is to build software that people love using.",
+    "links": [
+      {
+        "title": "App Studio",
+        "url": "https://www.starlightapps.org",
+        "kind": "link"
+      },
+      {
+        "title": "Siri Shortcuts Collection",
+        "url": "https://www.itecheverything.com/shortcuts",
+        "kind": "link"
+      }
+    ],
+    "apps": [],
+    "roles": [
+      "Designer",
+      "Developer"
+    ],
+    "interests": [
+      "design",
+      "code",
+      "productivity"
+    ],
+    "portrait": "Contributor-om-chachad-58",
+    "portraitMode": "lift",
+    "source": {
+      "imageFile": "images/om-chachad-58.heic",
+      "imageStatus": "Included",
+      "links": [
+        {
+          "url": "https://www.starlightapps.org",
+          "text": "App Studio"
+        },
+        {
+          "url": "https://www.itecheverything.com/shortcuts",
+          "text": "Siri Shortcuts Collection"
+        }
+      ]
+    }
+  },
+  {
+    "id": "paolo-villanueva",
+    "name": "PaoloPV",
+    "sourceName": "Paolo Villanueva",
+    "title": "Think deeply. Lead with empathy. Execute.",
+    "company": null,
+    "bio": "Co-Lead Step into Vision \nCreator of LALO Immersive \n\nPaolo V is a product design leader, Apple immersive filmmaker, and creative technologist who codes, shaping thoughtful, human-centered experiences from vision to execution.\n\nHe holds an MFA from Parsons School of Design and a BS in Computer Science from Ateneo, with certifications in project management. He leads with imagination, clarity, and uncommon sense, building alongside cross-functional teams to create products that balance user needs, technical realities, and business goals. Known for accountability without control, Paolo drives outcomes through trust, collaboration, and shared purpose. He brings cultural tenacity to every project, protecting quality and user experience, while acting as a connector and team catalyst for the people around him.\n\nOutside of product, he is a professional photographer with 25 years behind the lens and a musician who plays piano, guitar, drums, and occasionally violin. When he is not building or composing, he is often cooking something slowly or walking his dog, thinking about how small details become the things people trust and remember.",
+    "links": [
+      {
+        "title": "Instagram",
+        "url": "http://instagram.com/itspaolopv",
+        "kind": "link"
+      },
+      {
+        "title": "LinkedIn",
+        "url": "https://www.linkedin.com/in/paolopv/",
+        "kind": "link"
+      },
+      {
+        "title": "Website",
+        "url": "https://paolopv.com/",
+        "kind": "link"
+      },
+      {
+        "title": "Soundcloud",
+        "url": "https://soundcloud.com/itspaolopv",
+        "kind": "link"
+      }
+    ],
+    "apps": [],
+    "roles": [
+      "Designer",
+      "Videographer",
+      "Artist"
+    ],
+    "interests": [
+      "design",
+      "video",
+      "photo"
+    ],
+    "portrait": null,
+    "portraitMode": "placeholder",
+    "source": {
+      "imageFile": "",
+      "imageStatus": "No profile image",
+      "links": [
+        {
+          "url": "http://instagram.com/itspaolopv",
+          "text": "Instagram"
+        },
+        {
+          "url": "https://www.linkedin.com/in/paolopv/",
+          "text": "LinkedIn"
+        },
+        {
+          "url": "https://paolopv.com/",
+          "text": "Website"
+        },
+        {
+          "url": "https://soundcloud.com/itspaolopv",
+          "text": "Soundcloud"
+        }
+      ]
+    }
+  },
+  {
+    "id": "rich-fallat",
+    "name": "Rich Fallat",
+    "sourceName": "Rich Fallat",
+    "title": "Developer, Artist, Designer",
+    "company": "Gravitas Discover",
+    "bio": "I've been a computer graphics artist for 20 years at places such as Sony Pictures Imageworks, Rhythm & Hues Studios, The Mill, and Walt Disney Animation Studios. I've been developing for Apple Vision Pro since 2025. I studied information and communication technology at University of Denver and develop computer graphics tooling apps professionally.",
+    "links": [
+      {
+        "title": "Social Links and Github",
+        "url": "https://linktr.ee/gravitasdiscover",
+        "kind": "link"
+      },
+      {
+        "title": "Gravitas Discover Web Site",
+        "url": "https://gravitasdiscover.com/",
+        "kind": "link"
+      }
+    ],
+    "apps": [
+      {
+        "title": "Gravitas Dark Matter",
+        "url": "https://apps.apple.com/us/app/gravitas-dark-matter/id6749031598",
+        "kind": "appStore",
+        "notes": "Eye Gaze Shooter & Simulation"
+      },
+      {
+        "title": "Gravitas Dream",
+        "url": "https://apps.apple.com/us/app/gravitas-dream/id6755915678",
+        "kind": "appStore",
+        "notes": "AI storyboard creator"
+      },
+      {
+        "title": "Gravitas Album",
+        "url": "https://apps.apple.com/us/app/gravitas-album/id6756777777",
+        "kind": "appStore",
+        "notes": "Re-discover your camera roll"
+      },
+      {
+        "title": "Gravitas Reader",
+        "url": "https://apps.apple.com/us/app/gravitas-reader/id6753228121",
+        "kind": "appStore",
+        "notes": "Spatial information operating system"
+      },
+      {
+        "title": "Gravitas Threads",
+        "url": "https://apps.apple.com/us/app/gravitas-threads/id6752832284",
+        "kind": "appStore",
+        "notes": "Discover Reddit spatially"
+      },
+      {
+        "title": "Gravitas Crunch",
+        "url": "https://testflight.apple.com/join/pqmbzjMa",
+        "kind": "testFlight",
+        "notes": "Personal research, feed radio"
+      }
+    ],
+    "roles": [
+      "Developer",
+      "Artist",
+      "Designer"
+    ],
+    "interests": [
+      "code",
+      "model",
+      "design"
+    ],
+    "portrait": "Contributor-rich-fallat-27",
+    "portraitMode": "lift",
+    "source": {
+      "imageFile": "images/rich-fallat-27.jpeg",
+      "imageStatus": "Included",
+      "links": [
+        {
+          "url": "https://linktr.ee/gravitasdiscover",
+          "text": "Social Links and Github"
+        },
+        {
+          "url": "https://gravitasdiscover.com/",
+          "text": "Gravitas Discover Web Site"
+        },
+        {
+          "url": "https://apps.apple.com/us/app/gravitas-dark-matter/id6749031598",
+          "text": "Gravitas Dark Matter",
+          "notes": "Eye Gaze Shooter & Simulation"
+        },
+        {
+          "url": "https://apps.apple.com/us/app/gravitas-dream/id6755915678",
+          "text": "Gravitas Dream",
+          "notes": "AI storyboard creator"
+        },
+        {
+          "url": "https://apps.apple.com/us/app/gravitas-album/id6756777777",
+          "text": "Gravitas Album",
+          "notes": "Re-discover your camera roll"
+        },
+        {
+          "url": "https://apps.apple.com/us/app/gravitas-reader/id6753228121",
+          "text": "Gravitas Reader",
+          "notes": "Spatial information operating system"
+        },
+        {
+          "url": "https://apps.apple.com/us/app/gravitas-threads/id6752832284",
+          "text": "Gravitas Threads",
+          "notes": "Discover Reddit spatially"
+        },
+        {
+          "url": "https://testflight.apple.com/join/pqmbzjMa",
+          "text": "Gravitas Crunch",
+          "notes": "Personal research, feed radio"
+        }
+      ]
+    }
+  },
+  {
+    "id": "rohid-jetha",
+    "name": "Rohid JETHA",
+    "sourceName": "Rohid Jetha",
+    "title": "Developer and CEO of Devpool",
+    "company": "Devpool",
+    "bio": "CEO of Devpool, started as a web agency and now creating mobile, AI and VR apps.\nDeveloper for more than 12+ years.",
+    "links": [
+      {
+        "title": "Devpool (company website)",
+        "url": "https://devpool.fr/",
+        "kind": "link"
+      },
+      {
+        "title": "My website",
+        "url": "https://rohidjetha.com",
+        "kind": "link"
+      }
+    ],
+    "apps": [
+      {
+        "title": "Apps created by me",
+        "url": "https://devpool.fr/#labs",
+        "kind": "appCollection"
+      },
+      {
+        "title": "Apps for Vision Pro",
+        "url": "https://vision.devpool.fr",
+        "kind": "appCollection"
+      },
+      {
+        "title": "Party Games (most popular app for the Vision Pro)",
+        "url": "https://partygames.devpool.fr",
+        "kind": "productWebsite"
+      }
+    ],
+    "roles": [
+      "Developer"
+    ],
+    "interests": [
+      "code",
+      "gaming"
+    ],
+    "portrait": "Contributor-rohid-jetha-26",
+    "portraitMode": "lift",
+    "source": {
+      "imageFile": "images/rohid-jetha-26.png",
+      "imageStatus": "Included",
+      "links": [
+        {
+          "url": "https://devpool.fr/",
+          "text": "Devpool (company website)"
+        },
+        {
+          "url": "https://devpool.fr/#labs",
+          "text": "Apps created by me"
+        },
+        {
+          "url": "https://vision.devpool.fr",
+          "text": "Apps for Vision Pro"
+        },
+        {
+          "url": "https://rohidjetha.com",
+          "text": "My website"
+        },
+        {
+          "url": "https://partygames.devpool.fr",
+          "text": "Party Games (most popular app for the Vision Pro)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "rotem-cohen",
+    "name": "Rotem Cohen",
+    "sourceName": "Rotem Cohen",
+    "title": "Developer",
+    "company": "Splash Software",
+    "bio": "Software developer since 2014 with a deep love for building things that feel right. Rotem sees app development as more than engineering — it's an artistic outlet where design, interaction, and code converge into experiences people actually enjoy using.\n\nWith extensive experience across mobile (Android + iOS) and web, Rotem has also built for cutting-edge platforms like Orion, Apple Vision Pro, and Quest.\n\nFor Vision Pro specifically Rotem has built Splash Reader, the first native app for comic book reading and is exploring reading comics in Mixed Reality - using panoramas, 3D shelves, environments and AI tools.",
+    "links": [],
+    "apps": [
+      {
+        "title": "Splash Reader",
+        "url": "https://splashreader.com",
+        "kind": "productWebsite"
+      }
+    ],
+    "roles": [
+      "Developer"
+    ],
+    "interests": [
+      "code"
+    ],
+    "portrait": "Contributor-rotem-cohen-32",
+    "portraitMode": "lift",
+    "source": {
+      "imageFile": "images/rotem-cohen-32.jpeg",
+      "imageStatus": "Included",
+      "links": [
+        {
+          "url": "https://splashreader.com",
+          "text": "Splash Reader"
+        }
+      ]
+    }
+  },
+  {
+    "id": "roz-mcnulty",
+    "name": "Roz McNulty",
+    "sourceName": "Roz McNulty",
+    "title": "Apple Vision Pro Developer and Spatial Filmmaker",
+    "company": "Fashion Innovation Centre",
+    "bio": "Roz McNulty is the founder of the Fashion Innovation Centre (FIC) and a leader in spatial technology for fashion. Her work focuses on using immersive tools to improve sustainability, apparel review, and virtual showroom experiences. Roz and her team have developed spatial applications for Apple Vision Pro and recently produced a test film with a professional modern dance company using the Blackmagic URSA Cine Immersive camera. She is also the founder of Vancouver Spatials, a local Apple Vision Pro community that hosts bimonthly meetups.",
+    "links": [
+      {
+        "title": "LinkedIn",
+        "url": "https://www.linkedin.com/in/rozmcnulty/",
+        "kind": "link"
+      },
+      {
+        "title": "Website",
+        "url": "https://www.fashionic.ca/",
+        "kind": "link"
+      },
+      {
+        "title": "Immersa Portfolio",
+        "url": "https://immersa.app/fic",
+        "kind": "link",
+        "notes": "Invite link for invite to immersive films on visionOS"
+      }
+    ],
+    "apps": [],
+    "roles": [
+      "Developer",
+      "Videographer",
+      "Producer"
+    ],
+    "interests": [
+      "code",
+      "video"
+    ],
+    "portrait": "Contributor-roz-mcnulty-24",
+    "portraitMode": "lift",
+    "source": {
+      "imageFile": "images/roz-mcnulty-24.jpg",
+      "imageStatus": "Included",
+      "links": [
+        {
+          "url": "https://www.linkedin.com/in/rozmcnulty/",
+          "text": "LinkedIn"
+        },
+        {
+          "url": "https://www.fashionic.ca/",
+          "text": "Website"
+        },
+        {
+          "url": "https://immersa.app/fic",
+          "text": "Immersa Portfolio",
+          "notes": "Invite link for invite to immersive films on visionOS"
+        }
+      ]
+    }
+  },
+  {
+    "id": "sam-baumel",
+    "name": "Sam Baumel",
+    "sourceName": "Sam Baumel",
+    "title": "Creative Producer",
+    "company": null,
+    "bio": "Sam Baumel is an immersive filmmaker, co-founder of Primary: News in Depth, and Adjunct Professor of New Technologies for Media Production at NYU Tisch. He collaborates with nonprofit organizations, brands, agencies, and artists to transform ideas into impactful, story-driven experiences.\n\nHis work explores how we translate a three-dimensional world into mediated experiences, from traditional cinema to spatial computing. By embracing the creative and technical possibilities of emerging media, Sam approaches each project as an opportunity to rethink how stories are framed, felt, and understood.",
+    "links": [
+      {
+        "title": "Portfolio",
+        "url": "https://www.sambaumel.com/",
+        "kind": "link"
+      }
+    ],
+    "apps": [],
+    "roles": [
+      "Producer",
+      "Videographer"
+    ],
+    "interests": [
+      "video",
+      "education"
+    ],
+    "portrait": "Contributor-sam-baumel-22",
+    "portraitMode": "lift",
+    "source": {
+      "imageFile": "images/sam-baumel-22.png",
+      "imageStatus": "Included",
+      "links": [
+        {
+          "url": "https://www.sambaumel.com/",
+          "text": "Portfolio"
+        }
+      ]
+    }
+  },
+  {
+    "id": "tim-mitra",
+    "name": "Tim Mitra",
+    "sourceName": "Tim Mitra",
+    "title": null,
+    "company": "iT Guy Technologies",
+    "bio": "Tim is a mobile app developer, podcaster and blogger based in Toronto, Canada. Tim is an expert in various programming languages, frameworks, and technologies, with a particular focus on iOS, visionOS and macOS development. Tim is also a content creator, instructor and tech editor at Kodeco. Tim is the host of the popular podcast \"More Than Just Code\", which covers a wide range of topics related to software development and technology.",
+    "links": [],
+    "apps": [],
+    "roles": [
+      "Developer"
+    ],
+    "interests": [
+      "code",
+      "audio",
+      "education"
+    ],
+    "portrait": "Contributor-tim-mitra-13",
+    "portraitMode": "lift",
+    "source": {
+      "imageFile": "images/tim-mitra-13.jpg",
+      "imageStatus": "Included",
+      "links": []
+    }
+  },
+  {
+    "id": "tom-krikorian",
+    "name": "Tom Krikorian",
+    "sourceName": "Tom Krikorian",
+    "title": "Co-Founder",
+    "company": "Meije",
+    "bio": "More than 10 years of experience in Spatial Computing! Mainly building apps and experiences for enterprises.",
+    "links": [
+      {
+        "title": "LinkedIn",
+        "url": "https://www.linkedin.com/in/tomkrikorian/",
+        "kind": "link"
+      },
+      {
+        "title": "X.com",
+        "url": "https://x.com/tom_krikorian",
+        "kind": "link"
+      }
+    ],
+    "apps": [],
+    "roles": [
+      "Developer"
+    ],
+    "interests": [
+      "code"
+    ],
+    "portrait": "Contributor-tom-krikorian-19",
+    "portraitMode": "lift",
+    "source": {
+      "imageFile": "images/tom-krikorian-19.jpeg",
+      "imageStatus": "Included",
+      "links": [
+        {
+          "url": "https://www.linkedin.com/in/tomkrikorian/",
+          "text": "LinkedIn"
+        },
+        {
+          "url": "https://x.com/tom_krikorian",
+          "text": "X.com"
+        }
+      ]
+    }
+  }
+]

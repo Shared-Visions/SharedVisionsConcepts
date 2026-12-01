@@ -1,0 +1,55 @@
+{
+  "excluded": [
+    {"name": "Testing Test", "displayName": "Joseph Simpson", "imageFile": "images/joseph-simpson-11.jpeg", "reason": "Known test submission sharing the legitimate contributor's display name."}
+  ],
+  "members": {
+    "alan-moore": {"requires": ["Retired developer"], "roles": ["Developer"], "interests": ["code"], "evidence": "Credit: Retired developer."},
+    "amir": {"cropSource": "images/amir-berenjian-38.jpg", "cropSHA256": "760cf7052fa0dc3a7d55d0bf06438d06c2063589976fb42cac636f9d6cd8e4e9", "portraitCrop": {"x": 0.4443359375, "y": 0.2928257687, "width": 0.1201171875, "height": 0.1800878477}, "requires": ["Immersive Film Maker, App designer"], "roles": ["Videographer", "Designer"], "interests": ["video", "design"], "evidence": "Credit: Immersive Film Maker, App designer."},
+    "andrew-leitch": {"requires": ["Experience Designer, Filmmaker and Composer"], "roles": ["Designer", "Videographer", "Artist"], "interests": ["design", "video", "music"], "evidence": "Bio: experience designer, filmmaker and composer."},
+    "anthony-maes": {"requires": ["AR/Tesla Engineer", "Immersive Video infrastructure builder"], "roles": ["Developer"], "interests": ["code", "video"], "evidence": "Credit: engineer. Bio: AR engineer building immersive video infrastructure."},
+    "clem-boissiere": {"roles": [], "interests": [], "evidence": "Indie builder / creative technologist; specific discipline and category are ambiguous."},
+    "florent-morin": {"requires": ["Creator of MVConverter and MVPlayer.app"], "roles": ["Developer"], "interests": ["code"], "evidence": "Bio identifies the contributor as creator of MVConverter and MVPlayer.app."},
+    "grant-hinkson": {"requires": ["design, software, and music", "immersive art experience"], "roles": ["Artist", "Developer", "Designer"], "interests": ["design", "code", "music"], "evidence": "Bio describes creating immersive art, publishing spatial software, making music and leading design engineering."},
+    "ian-hamilton": {"roles": [], "interests": [], "evidence": "Writer, editor and VR journalist. No corresponding filter or interest category."},
+    "jeffrey-berthiaume": {"requires": ["XR developer", "immersive experience design"], "roles": ["Developer", "Designer"], "interests": ["code", "design"], "evidence": "Bio documents XR development and immersive experience design."},
+    "jimmy-balladares": {"requires": ["Software Developer"], "roles": ["Developer"], "interests": ["code"], "evidence": "Credit: Software Developer."},
+    "joseph-simpson": {
+      "requires": ["visionOS developer", "teaching visionOS development"], "roles": ["Developer"], "interests": ["code", "education"], "evidence": "Submission identifies visionOS development, writing and teaching.",
+      "approvedProfile": {
+        "basis": "User-supplied Concept012d profile, baseline d6673ff.",
+        "title": "visionOS Developer", "company": "Step into Vision",
+        "bio": "I share practical visionOS example code, articles, labs, guides, newsletters, and community resources through Step Into Vision, and host weekly Office Hours for visionOS developers.",
+        "links": [
+          {"title": "Step Into Vision", "url": "https://stepinto.vision", "kind": "link"},
+          {"title": "LinkedIn", "url": "https://www.linkedin.com/in/vrhermit/", "kind": "link"}
+        ],
+        "apps": [
+          {"title": "Project Graveyard — App Store", "url": "https://apps.apple.com/au/app/project-graveyard/id6476829074", "kind": "appStore"}
+        ]
+      }
+    },
+    "luca-ban": {"requires": ["developer", "board games"], "roles": ["Developer"], "interests": ["code", "gaming"], "evidence": "Developer credit and bio about bringing board games into living spaces."},
+    "mathew-spendlove": {"requires": ["motion design, 3D", "developing for Apple Vision Pro"], "roles": ["Designer", "Developer"], "interests": ["design", "model", "code"], "evidence": "Motion design director; bio describes 3D work and developing for Apple Vision Pro."},
+    "melissa-randall": {"requires": ["musician and full stack product designer"], "roles": ["Designer", "Artist"], "interests": ["design", "music"], "evidence": "Bio: full stack product designer and musician."},
+    "miguel-garcia-gonzalez": {"requires": ["Developer"], "roles": ["Developer"], "interests": ["code"], "evidence": "Developer credit; submitted collection labelled Apps."},
+    "mike-bundy": {"roles": [], "interests": [], "evidence": "Role '?' and bio 'Biotemp' are placeholders; no supported role evidence.", "hidePlaceholderTitle": "?", "hidePlaceholderBio": "Biotemp"},
+    "minji-lee": {"requires": ["Swift Student Challenge", "Tech Mentor"], "roles": ["Developer"], "interests": ["code", "education"], "evidence": "Bio documents Swift Student Challenge award and technical mentoring at Apple Developer Academy."},
+    "mo-sayyar": {"requires": ["Design Leader"], "roles": ["Designer"], "interests": ["design"], "evidence": "Design Leader credit and bio describing immersive XR product design."},
+    "oliver-weidlich": {"requires": ["research, strategy and design"], "roles": ["Designer"], "interests": ["design"], "evidence": "Bio: UX research, strategy and design, UX lead. Names the Day Ahead product destination."},
+    "om-chachad": {"requires": ["Design Engineer", "Apple Platforms developer", "Siri Shortcuts"], "roles": ["Designer", "Developer"], "interests": ["design", "code", "productivity"], "evidence": "Design Engineer credit; bio cites Apple Platforms development and Siri Shortcuts workflows."},
+    "paolo-villanueva": {"requires": ["product design leader, Apple immersive filmmaker", "professional photographer", "musician"], "roles": ["Designer", "Videographer", "Artist"], "interests": ["design", "video", "photo"], "evidence": "Bio describes product design leadership, immersive filmmaking, professional photography and musicianship."},
+    "rich-fallat": {"requires": ["Developer, Artist, Designer", "computer graphics artist"], "roles": ["Developer", "Artist", "Designer"], "interests": ["code", "model", "design"], "evidence": "Credit: Developer, Artist, Designer. Bio identifies computer graphics art and tools."},
+    "rohid-jetha": {"requires": ["Developer", "Party Games"], "roles": ["Developer"], "interests": ["code", "gaming"], "evidence": "Developer credit and submitted Party Games app website."},
+    "rotem-cohen": {"requires": ["Software developer"], "roles": ["Developer"], "interests": ["code"], "evidence": "Software developer credit and bio identifies Splash Reader as their app."},
+    "roz-mcnulty": {"requires": ["Developer and Spatial Filmmaker", "produced a test film"], "roles": ["Developer", "Videographer", "Producer"], "interests": ["code", "video"], "evidence": "Developer and spatial filmmaker credit; bio documents producing an immersive test film."},
+    "sam-baumel": {"requires": ["Creative Producer", "immersive filmmaker", "Adjunct Professor"], "roles": ["Producer", "Videographer"], "interests": ["video", "education"], "evidence": "Creative Producer credit; bio identifies immersive filmmaking and teaching media production."},
+    "tim-mitra": {"requires": ["mobile app developer, podcaster", "instructor"], "roles": ["Developer"], "interests": ["code", "audio", "education"], "evidence": "Bio identifies mobile development, podcast hosting and instruction."},
+    "tom-krikorian": {"requires": ["building apps and experiences"], "roles": ["Developer"], "interests": ["code"], "evidence": "Bio describes building spatial applications for enterprises."}
+  },
+  "appDestinations": {
+    "miguel-garcia-gonzalez": {"https://linktr.ee/augmenos": "appCollection"},
+    "oliver-weidlich": {"https://www.contxtu.al/dayahead": "productWebsite"},
+    "rohid-jetha": {"https://devpool.fr/#labs": "appCollection", "https://vision.devpool.fr": "appCollection", "https://partygames.devpool.fr": "productWebsite"},
+    "rotem-cohen": {"https://splashreader.com": "productWebsite"}
+  }
+}
