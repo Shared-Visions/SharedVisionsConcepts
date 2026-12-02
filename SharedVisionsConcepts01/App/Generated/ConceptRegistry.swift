@@ -192,10 +192,27 @@ struct ConceptRegistry {
         description: "A blend of 012 and 013: floating circular portraits with one SwiftUI attachment per person. Look at a portrait to reveal colorful tags, then tap for a details card positioned above or below that person. Filter the field by role. The details card is faked as an attachment that is reused on tap.",
         success: true,
         makeView: { AnyView(Concept020()) }
+    ),
+    Concept(
+        title: "Concept 021",
+        type: .WINDOW_ALT,
+        date: Date("12/2/2026"),
+        isFeatured: true,
+        subtitle: "Shared Visions, Window First",
+        description: "Start the documentary, meet its community, or explore their apps from a single window. Compare spatial discovery with a window-based directory.",
+        success: true,
+        entryScene: Concept021.info.entryScene,
+        makeView: { AnyView(Concept021()) }
     )
     ]
 
     static let conceptsByTitle: [String: Concept] = {
         Dictionary(uniqueKeysWithValues: allConcepts.map { ($0.title, $0) })
     }()
+}
+
+extension SharedVisionsConcepts01App {
+    @SceneBuilder var generatedConceptScenes: some SwiftUI.Scene {
+        Concept021.info.scenes.init()
+    }
 }

@@ -7,6 +7,12 @@
 
 import SwiftUI
 
+/// A concept can supply its own scenes and name the window that the directory pushes.
+struct ConceptSceneInfo<Scenes: SwiftUI.Scene> {
+    let scenes: Scenes.Type
+    let entryScene: String
+}
+
 enum ConceptType: String {
     case WINDOW  = "Window Content"
     case WINDOW_ALT  = "Plain Window Content"
@@ -24,6 +30,7 @@ struct Concept: Identifiable {
     var subtitle: String
     var description: String
     var success: Bool
+    let entryScene: String?
     var makeView: () -> AnyView
 
     init(title: String,
@@ -33,6 +40,7 @@ struct Concept: Identifiable {
          subtitle: String,
          description: String,
          success: Bool = true,
+         entryScene: String? = nil,
          makeView: @escaping () -> AnyView = { AnyView(EmptyView()) }) {
         self.title = title
         self.type = type
@@ -41,6 +49,7 @@ struct Concept: Identifiable {
         self.subtitle = subtitle
         self.description = description
         self.success = success
+        self.entryScene = entryScene
         self.makeView = makeView
     }
 }

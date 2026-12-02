@@ -23,6 +23,8 @@ struct SharedVisionsConcepts01App: App {
         }
         .defaultSize(CGSize(width: 700, height: 640))
 
+        generatedConceptScenes
+
         // Router scenes
 
         // 1. Window: Use this window group to open 2D windows with Concept Content based on the Router
