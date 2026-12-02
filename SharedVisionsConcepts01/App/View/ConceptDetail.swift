@@ -56,10 +56,14 @@ struct ConceptDetail: View {
                 HStack(alignment: .center, content: {
                     Text(concept.type.rawValue)
                     Spacer()
-                    Toggle(isOn: $showConceptContent) {
-                        Text(showConceptContent ? "Close Concept" : "Open Concept")
+                    if let entryScene = concept.entryScene {
+                        Button("Open Concept") { pushWindow(id: entryScene) }
+                    } else {
+                        Toggle(isOn: $showConceptContent) {
+                            Text(showConceptContent ? "Close Concept" : "Open Concept")
+                        }
+                        .toggleStyle(.button)
                     }
-                    .toggleStyle(.button)
                 })
                 .padding(.vertical, 6)
             }

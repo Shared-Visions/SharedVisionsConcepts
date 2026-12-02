@@ -8,6 +8,7 @@ struct ParsedConcept {
     let description: String
     let typeCase: String
     let dateString: String
+    let hasCustomScenes: Bool
     let structName: String
     let isFeatured: Bool
     let success: Bool
@@ -129,6 +130,8 @@ func parseConcept(from content: String, fileName: String) -> ParsedConcept? {
         description: description,
         typeCase: typeCase(from: rawType),
         dateString: dateString,
+        hasCustomScenes: content.range(of: #"static\s+let\s+info\s*=\s*ConceptSceneInfo\s*\("#,
+                                       options: .regularExpression) != nil,
         structName: structName,
         isFeatured: boolFlag(from: featuredRaw, default: false),
         success: boolFlag(from: successRaw, default: true),
@@ -145,6 +148,7 @@ func render(entries: [ParsedConcept]) -> String {
 
     for (index, entry) in entries.enumerated() {
         let prefix = "    "
+        let entryScene = entry.hasCustomScenes ? "        entryScene: \(entry.structName).info.entryScene,\n" : ""
         let descriptionLiteral = swiftStringLiteral(entry.description)
         let subtitleLiteral = swiftStringLiteral(entry.subtitle)
         lines.append("\(prefix)Concept(\n" +
@@ -155,12 +159,25 @@ func render(entries: [ParsedConcept]) -> String {
                     "\(prefix)    subtitle: \(subtitleLiteral),\n" +
                     "\(prefix)    description: \(descriptionLiteral),\n" +
                     "\(prefix)    success: \(entry.success),\n" +
+                    entryScene +
                     "\(prefix)    makeView: { AnyView(\(entry.structName)()) }\n" +
                     "\(prefix))\(index == entries.count - 1 ? "" : ",")\n")
     }
 
     lines.append("    ]\n\n    static let conceptsByTitle: [String: Concept] = {\n        Dictionary(uniqueKeysWithValues: allConcepts.map { ($0.title, $0) })\n    }()\n}\n")
 
+    // SwiftUI requires a concrete scene builder, even if this directory has no custom scenes.
+    let custom = entries.filter(\.hasCustomScenes)
+    lines.append("\nextension SharedVisionsConcepts01App {\n    @SceneBuilder var generatedConceptScenes: some SwiftUI.Scene {\n")
+    if custom.isEmpty {
+        lines.append("        WindowGroup(id: \"concepts.empty\") { EmptyView() }\n")
+        lines.append("            .defaultLaunchBehavior(.suppressed)\n            .restorationBehavior(.disabled)\n")
+    } else {
+        for entry in custom {
+            lines.append("        \(entry.structName).info.scenes.init()\n")
+        }
+    }
+    lines.append("    }\n}\n")
     return lines.joined()
 }
 
