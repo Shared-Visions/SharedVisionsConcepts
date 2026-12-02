@@ -7,7 +7,7 @@
 //  Description: A documentary-centered immersive community discovery experience with eye-relative entry placement, a curved honeycomb of 50 community bubbles, and adjacent member profiles.
 //
 //  Type: Space
-//  Featured: false
+//  Featured: true
 //  Created by Jeffrey Berthiaume on 12/3/26.
 
 import SwiftUI
@@ -150,7 +150,10 @@ fileprivate final class CommunityScene {
 
     private let root = Entity()
     private var orbs: [String: Orb] = [:]
+    private let documentaryRoot = Entity()
     private var documentary: ModelEntity?
+    private var documentaryRest = SIMD3<Float>.zero
+    private var buoyancyTime: Double = 0
     private var subscription: EventSubscription?
     private var time: Float = 0
     private var reduceMotion = false
@@ -181,7 +184,8 @@ fileprivate final class CommunityScene {
         let smoke = WaterSphereMaterial.make(tint: UIColor(white: 0.055, alpha: 1),
                                              opacity: 0.58, emissiveIntensity: 0.025)
         let film = ModelEntity(mesh: mesh, materials: [smoke])
-        root.addChild(film)
+        root.addChild(documentaryRoot)
+        documentaryRoot.addChild(film)
         documentary = film
         subscription = content.subscribe(to: SceneEvents.Update.self) { [weak self] event in
             self?.tick(Float(event.deltaTime))
@@ -265,7 +269,11 @@ fileprivate final class CommunityScene {
         root.removeFromParent()
         for child in Array(root.children) { child.removeFromParent() }
         orbs.removeAll()
+        for child in Array(documentaryRoot.children) { child.removeFromParent() }
         documentary = nil
+        documentaryRest = .zero
+        documentaryRoot.position = .zero
+        buoyancyTime = 0
         lastTuning = nil
         selectedID = nil
         profileEntity = nil
@@ -324,10 +332,12 @@ fileprivate final class CommunityScene {
             }
             orb.destination = target
         }
-        documentary.position = layout.documentaryPosition
+        documentaryRest = layout.documentaryPosition
+        if reduceMotion { buoyancyTime = 0 }
+        documentaryRoot.position = documentaryRest + DocumentaryBuoyancy.offset(at: buoyancyTime)
         documentary.scale = .init(repeating: layout.documentaryRadius)
-        if let title = attach("documentary", from: attachments, to: root) {
-            title.position = layout.documentaryPosition + SIMD3(0, 0, layout.documentaryRadius * 0.15)
+        if let title = attach("documentary", from: attachments, to: documentaryRoot) {
+            title.position = [0, 0, layout.documentaryRadius * 0.15]
             fit(title, width: layout.documentaryRadius * 1.58, fallback: 350 / 1360)
         }
         if let filters = attach("filters", from: attachments, to: root) {
@@ -403,6 +413,10 @@ fileprivate final class CommunityScene {
         placeProfile()
         guard !reduceMotion else { return }
         time += dt
+        if entryPose != nil {
+            buoyancyTime += Double(dt)
+            documentaryRoot.position = documentaryRest + DocumentaryBuoyancy.offset(at: buoyancyTime)
+        }
         for (id, orb) in orbs where id != selectedID {
             if let route = orb.route {
                 orb.elapsed += dt
@@ -1172,6 +1186,51 @@ fileprivate struct CommunityEntryPose {
     }
 }
 
+fileprivate enum DocumentaryBuoyancy {
+    // The spline stays inside a cube of ±2.5 mm per axis. The transient
+    // current adds at most 1.1 mm radially, for a total bound below 5.5 mm.
+    static let maximumDisplacement: Float = 0.0055
+
+    static func offset(at time: Double) -> SIMD3<Float> {
+        let cadence = time / 12
+        let knot = Int64(cadence)
+        let t = Float(cadence - Double(knot))
+        let t2 = t * t
+        let t3 = t2 * t
+        let u = 1 - t
+
+        // A uniform cubic B-spline over deterministic noise has continuous
+        // velocity and acceleration, including at each change of direction.
+        let drift = (
+            sample(knot - 1) * (u * u * u)
+            + sample(knot) * (4 - 6 * t2 + 3 * t3)
+            + sample(knot + 1) * (1 + 3 * t + 3 * t2 - 3 * t3)
+            + sample(knot + 2) * t3
+        ) * (0.0025 / 6)
+
+        let window = Int64(time / 41)
+        let current = sample(window &+ 10_237)
+        let start = 14 + Double(current.x) * 4
+        let duration = 18 + Double(current.y) * 2
+        let phase = simd_clamp(Float((time - Double(window) * 41 - start) / duration), 0, 1)
+        let swell = 4 * phase * (1 - phase)
+        let gust = (current * (0.0011 / sqrt(3))) * (swell * swell * swell)
+
+        let entry = min(Float(time / 7), 1)
+        let easeIn = entry * entry * entry * (10 + entry * (-15 + entry * 6))
+        return (drift + gust) * easeIn
+    }
+
+    private static func sample(_ index: Int64) -> SIMD3<Float> {
+        var bits = UInt64(bitPattern: index) &+ 0x9E37_79B9_7F4A_7C15
+        bits = (bits ^ (bits >> 30)) &* 0xBF58_476D_1CE4_E5B9
+        bits = (bits ^ (bits >> 27)) &* 0x94D0_49BB_1331_11EB
+        bits ^= bits >> 31
+        return SIMD3(Float(bits & 0xFFFF), Float((bits >> 16) & 0xFFFF), Float((bits >> 32) & 0xFFFF))
+            * (2 / 65535) - SIMD3(repeating: 1)
+    }
+}
+
 /// Metres in the entry-root coordinate system. The unfolded surface uses
 /// horizontal arc length and eye-relative height, including during transitions.
 fileprivate struct DiscoveryLayout {
@@ -1188,6 +1247,7 @@ fileprivate struct DiscoveryLayout {
     }
 
     var documentaryPosition: SIMD3<Float> { world(.zero) }
+    var documentaryClearanceRadius: Float { documentaryRadius + DocumentaryBuoyancy.maximumDisplacement }
     var filterPosition: SIMD3<Float> { world(filterCenter) }
     var pitch: Float { memberRadius * 2.65 + 0.062 }
     var rowStep: Float { pitch * sqrt(3) / 2 }
@@ -1239,7 +1299,11 @@ fileprivate struct DiscoveryLayout {
         // Large spheres subtend more vertical angle for a seated viewer than
         // their flat silhouette suggests. Pad the elevated rim at large tunings.
         let verticalMargin = max(0, documentaryRadius - 0.28) * 0.5
-        return [Bounds(center: .zero, half: SIMD2(documentaryRadius, documentaryRadius + verticalMargin) + padding),
+        // The existing routing buffer includes the buoyancy envelope. Keep its
+        // outer edge fixed so that approved cells remain reachable by the routes.
+        let radius = documentaryClearanceRadius
+        let remainingPadding = padding - SIMD2(repeating: DocumentaryBuoyancy.maximumDisplacement)
+        return [Bounds(center: .zero, half: SIMD2(radius, radius + verticalMargin) + remainingPadding),
          Bounds(center: filterCenter, half: filterHalfSize + padding)]
     }
 
@@ -1393,7 +1457,7 @@ fileprivate struct DiscoveryLayout {
                     }
                 }
                 let card = ProfilePlacement(center: base + direction * upper, halfSize: halfSize, eye: eye)
-                guard card.projectedGap(to: documentaryPosition, radius: documentaryRadius, eye: eye) > 0.015,
+                guard card.projectedGap(to: documentaryPosition, radius: documentaryClearanceRadius, eye: eye) > 0.015,
                       !card.intersectsPanel(at: filterPosition, halfSize: filterHalfSize + [0.015, 0.015], eye: eye)
                 else { continue }
 

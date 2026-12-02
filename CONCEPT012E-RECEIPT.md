@@ -1,6 +1,6 @@
 # Concept012e · Shared Visions Community — Spatial Refinement
 
-Implemented December 3, 2026, by Jeffrey Berthiaume. Published comparison commit `9ae6c0592742d5c390a679811fa485fdcd3c0661`. Open **Concept 012e** from **All Concepts** in the Shared Visions directory. Concept 012d remains featured.
+Implemented December 3, 2026, by Jeffrey Berthiaume. Published comparison commit `9ae6c0592742d5c390a679811fa485fdcd3c0661`. Open **Concept 012e** from **Featured Concepts** or **All Concepts** in the Shared Visions directory. It is the only featured Concept 012 iteration. The earlier iterations are available under All Concepts.
 
 The 18th Workshop page was inaccessible through the available tools. The supplied comments from Oliver Weidlich and Melissa Randall guided the work.
 
@@ -64,3 +64,15 @@ Captures and build evidence are in [artifacts/2026-12-03-concept012e-visionos/](
 An independent review compared the rendered 012d and 012e captures and exercised the production geometry separately. It found the honeycomb immediately recognizable and the new profile association clear. Early captures revealed that a peripheral panel could clip and that too many routes crossed during gathering. The revision considers all four panel corners in the opening view and staggers the motion. The final aimed frames show complete Rich and Alan cards. The filter text is visually smaller at 1.7 m and stays readable in the native simulator capture.
 
 Physical verification still needs a Vision Pro pass for tracking startup and Recenter in several seated and standing positions, comfortable angular size in passthrough, gaze focus and freehand pinch on Close, scrolling and paging, and sustained performance.
+
+## Quiet Buoyancy
+
+The documentary shell, invitation, and Play target share one translation parent in the original world-anchored scene. The frame update applies a fresh offset to the layout’s resting position. The shell keeps its approved scale and the invitation keeps its local position. Reduce Motion returns the parent to equilibrium and suspends the buoyancy clock. Resuming starts at equilibrium with a gradual seven-second ease-in.
+
+The three-axis drift samples deterministic noise through a cubic B-spline with 12-second knot spacing. A gentle current starts 10–18 seconds into each 41-second window. Its direction, start, and 16–20-second duration vary between windows. A smooth envelope brings it back to zero. Ten minutes of production-code sampling at 60 Hz measured 1.59 mm mean displacement and a 2.94 mm peak. The conservative 5.5 mm allowance is included in layout clearance for the sphere, member routes, filter controls and profiles. The original orbit cells, routes, and four-to-one documentary diameter are retained.
+
+The simulator comparison uses the same camera, with system Reduce Motion enabled for the stationary pass and disabled for the animated pass. Prototype Tuning retains its existing controls.
+
+The matched native captures ran for 47 seconds each. Independent review sampled both full captures, visually inspected frames throughout, and tracked the Play button at native resolution. The animated Play button moved about 1.3 pixels horizontally and 3.3 pixels vertically peak to peak on the 3,840-pixel canvas. The stationary pass held it at equilibrium within a fraction of a pixel. The motion read as a slow suspension and the reviewer recommended keeping the amplitude. In simulator interaction testing the moving Play target opened the prototype and Done returned to the invitation.
+
+The [45-second comparison](artifacts/2026-12-03-concept012e-quiet-buoyancy/quiet-buoyancy-comparison.mp4) and simulator logs are local QA evidence. Both host harnesses passed, including the expanded documentary clearance check across 20,990 routes. The previously observed brief bubble crossings during filter transitions remain within the approved behavior.

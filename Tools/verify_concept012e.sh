@@ -105,9 +105,40 @@ func verifyDiscovery() {
         }
         check(max(cg.width, cg.height) <= 1024, "optimized dimensions for \(asset)")
     }
+    verifyBuoyancy()
     verifyPlacement()
     verifyGeometry(ids: ids, photos: photos, joseph: joseph.id, groups: groups)
 }
+func verifyBuoyancy() {
+    check(DocumentaryBuoyancy.offset(at: 0) == .zero, "entry begins at equilibrium")
+    let limit = DocumentaryBuoyancy.maximumDisplacement
+    check(limit <= 0.006, "clearance envelope at most 6 mm")
+    var previous = SIMD3<Float>.zero
+    var velocity = SIMD3<Float>.zero
+    var peak: Float = 0
+    var sum: Float = 0
+    var range = SIMD3<Float>.zero
+    for frame in 1...36000 {
+        let time = Double(frame) / 60
+        let offset = DocumentaryBuoyancy.offset(at: time)
+        let nextVelocity = (offset - previous) * 60
+        let distance = simd_length(offset)
+        check(distance <= limit, "documentary remains within its reserved clearance")
+        check(simd_length(nextVelocity) < 0.001, "documentary speed below 1 mm/s")
+        check(simd_length(nextVelocity - velocity) * 60 < 0.0006, "continuous gentle acceleration")
+        peak = max(peak, distance)
+        sum += distance
+        range = simd_max(range, abs(offset))
+        previous = offset
+        velocity = nextVelocity
+    }
+    check(simd_reduce_min(range) > 0.001, "measurable displacement along all three axes")
+    check((0.001...0.003).contains(sum / 36000), "restrained typical displacement")
+    check(DocumentaryBuoyancy.offset(at: 71) != DocumentaryBuoyancy.offset(at: 11), "no minute-long repeating cycle")
+    print(String(format: "Quiet Buoyancy from 10 minutes of 60 Hz samples: %.2f mm average, %.2f mm peak, %.1f mm clearance envelope.",
+                 sum / 36, peak * 1000, limit * 1000))
+}
+
 func verifyPlacement() {
     let layout = CommunityTuning().layout
     let scenePoints = [layout.documentaryPosition, layout.filterPosition]
@@ -146,6 +177,12 @@ func verifyGeometry(ids: [String], photos: Set<String>, joseph: String, groups: 
             let layout = DiscoveryLayout(bubbleScale: scale, fieldOfViewDegrees: fov, viewingDistance: depth)
             let film = layout.documentaryPosition, controls = layout.filterPosition
             let selected = layout.memberRadius * 1.24
+            check(layout.documentaryClearanceRadius >= layout.documentaryRadius + DocumentaryBuoyancy.maximumDisplacement,
+                  "layout accounts for the full documentary displacement")
+            for eye in observers {
+                check(clearsPanel(sphere: film, radius: layout.documentaryClearanceRadius, panel: controls,
+                                  halfSize: layout.filterHalfSize, eye: eye), "moving documentary clears filter controls")
+            }
             check(abs(film.z + Float(depth)) < 0.0001 && abs(layout.documentaryRadius / layout.memberRadius - 4) < 0.0001, "distance and 4:1 diameter")
             check(atan2(abs(controls.y) + layout.filterHalfSize.y, -controls.z) < 28 * .pi / 180, "controls in initial view")
             let all = layout.positions(ids: ids, matching: nil, portraitIDs: photos, featuredID: joseph)
@@ -181,7 +218,7 @@ func verifyGeometry(ids: [String], photos: Set<String>, joseph: String, groups: 
                                       halfSize: layout.filterHalfSize, eye: eye), "filter clearance: \(depth) \(scale) \(fov) \(member) \(eye)")
                     let a = member - eye, b = film - eye
                     let separation = atan2(simd_length(simd_cross(a, b)), simd_dot(a, b))
-                    let needed = asin(selected / simd_length(a)) + asin(layout.documentaryRadius / simd_length(b))
+                    let needed = asin(selected / simd_length(a)) + asin(layout.documentaryClearanceRadius / simd_length(b))
                     check(separation > needed, "documentary clearance: \(depth) \(scale) \(fov) \(member) \(eye)")
                 }
             }
@@ -251,7 +288,7 @@ func verifyGeometry(ids: [String], photos: Set<String>, joseph: String, groups: 
                             check(clearsPanel(sphere: point, radius: selected, panel: card.center,
                                               halfSize: halfSize, eye: eye), "independent profile-to-portrait clearance")
                             check((0.028...0.060).contains(gap), "profile projected edge gap \(gap) m for \(id)")
-                            check(card.projectedGap(to: film, radius: layout.documentaryRadius, eye: eye) >= 0, "profile clears documentary")
+                            check(card.projectedGap(to: film, radius: layout.documentaryClearanceRadius, eye: eye) >= 0, "profile clears documentary")
                             check(!card.intersectsPanel(at: controls, halfSize: layout.filterHalfSize, eye: eye), "profile clears filter panel")
                             let angle = acos(simd_clamp(simd_dot(forward, simd_normalize(card.center - eye)), -1, 1))
                             check(angle < 23 * .pi / 180 && card.viewOverflow(eye: eye, forward: forward) <= 0.0001,

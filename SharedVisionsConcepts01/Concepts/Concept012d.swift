@@ -7,7 +7,7 @@
 //  Description: A documentary-centered immersive community discovery experience featuring 50 spatial community bubbles, gaze-revealed interests, expanded member profiles, and spatial role filtering.
 //
 //  Type: Space
-//  Featured: true
+//  Featured: false
 //  Created by Jeffrey Berthiaume on 12/1/26.
 
 import SwiftUI
