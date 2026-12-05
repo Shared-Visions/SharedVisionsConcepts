@@ -203,6 +203,17 @@ struct ConceptRegistry {
         success: true,
         entryScene: Concept021.info.entryScene,
         makeView: { AnyView(Concept021()) }
+    ),
+    Concept(
+        title: "Concept 022",
+        type: .WINDOW_ALT,
+        date: Date("12/4/2026"),
+        isFeatured: false,
+        subtitle: "Feather Orbs",
+        description: "Concept 021's community orbs, now moved by your hands. Sweep through them and they slip around your fingers like feathers, catch the wind of a quick pass, then spring home. Cup a hand to carry one away until it slips free. A utility panel exposes every tuning value.",
+        success: true,
+        entryScene: Concept022.info.entryScene,
+        makeView: { AnyView(Concept022()) }
     )
     ]
 
@@ -214,5 +225,6 @@ struct ConceptRegistry {
 extension SharedVisionsConcepts01App {
     @SceneBuilder var generatedConceptScenes: some SwiftUI.Scene {
         Concept021.info.scenes.init()
+        Concept022.info.scenes.init()
     }
 }
